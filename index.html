@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Sehareeee 💗</title>
+  <!-- Cute & Vintage Aesthetic Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #ffe4ec 0%, #fff0f5 50%, #ffe9f0 100%);
+      color: #5c374c;
+      min-height: 100vh;
+    }
+
+    /* Hero Header */
+    header {
+      text-align: center;
+      padding: 64px 20px 26px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #b56581;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.3rem;
+      color: #d65a82;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(214, 90, 130, 0.15);
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: #7d4e63;
+      font-weight: 500;
+    }
+
+    /* Pill Switcher Nav */
+    nav {
+      max-width: 500px;
+      margin: 26px auto 44px;
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px;
+      border-radius: 50px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(214, 90, 130, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+
+    nav button {
+      border: none;
+      background: transparent;
+      color: #c94d78;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    nav button:hover {
+      background: #ffe3ec;
+      transform: translateY(-1px);
+    }
+
+    nav button.active {
+      background: linear-gradient(135deg, #ff85a2, #f4668f);
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(244, 102, 143, 0.32);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .page-view {
+      display: none;
+      text-align: center;
+      animation: fadeView 0.3s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-view h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: #c94d78;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: #8c6276;
+      margin-bottom: 34px;
+      font-size: 1.05rem;
+    }
+
+    /* Open When Buttons */
+    .envelope-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff85a2, #f4668f);
+      color: white;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(244, 102, 143, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(244, 102, 143, 0.45);
+    }
+
+    /* Memories Grid */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .memories-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .memory-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 14px 14px 22px;
+      box-shadow: 0 10px 30px rgba(190, 100, 130, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .memory-img-wrap {
+      width: 100%;
+      height: 320px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fce4ec;
+      margin-bottom: 15px;
+    }
+
+    .memory-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .memory-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .memory-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #c94d78;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .memory-card p {
+      color: #7d5b6c;
+      font-size: 0.95rem;
+    }
+
+    /* ===== ENVELOPE DESIGN ===== */
+    .envelope-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 280px;
+      height: 185px;
+      background: #f5e6d3;
+      border-radius: 6px;
+      box-shadow: 0 15px 35px rgba(140, 82, 60, 0.25);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 105px solid #ead3b8;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 4;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.08));
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 140px solid #efe0cc;
+      border-right: 140px solid #efe0cc;
+      border-bottom: 100px solid #e6cfb3;
+      border-top: 85px solid transparent;
+      border-radius: 0 0 6px 6px;
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 30% 30%, #d95d7a, #9e2a47);
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffe8ee;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .click-hint {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #a66a7c;
+      font-weight: 600;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== PRANK MONKEY MODAL ===== */
+    .prank-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 32, 48, 0.68);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 280;
+      padding: 20px;
+    }
+
+    .prank-card {
+      background: #fff9fc;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px 26px 26px;
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      border: 3px dashed #ff8fab;
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .monkey-svg-wrap {
+      width: 180px;
+      height: 160px;
+      margin: 0 auto 10px;
+      animation: wiggle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    .prank-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: #d6336c;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .prank-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hide-prank-btn {
+      background: linear-gradient(135deg, #ff7597, #e63973);
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(230, 57, 115, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hide-prank-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 20px rgba(230, 57, 115, 0.45);
+    }
+
+    /* ===== VINTAGE COFFEE BURNT PAPER MODAL ===== */
+    .vintage-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(48, 28, 20, 0.65);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      justify-content: center;
+      align-items: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .burnt-paper {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 45px 40px;
+      border-radius: 6px;
+      color: #3d2415;
+      text-align: left;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(160, 106, 62, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(139, 83, 42, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 78% 15%, rgba(168, 118, 72, 0.2) 0%, transparent 35%),
+        linear-gradient(135deg, #f3e2c3 0%, #ead1a7 50%, #e1c08d 100%);
+      box-shadow:
+        inset 0 0 45px rgba(82, 42, 16, 0.72),
+        inset 0 0 18px rgba(40, 18, 6, 0.85),
+        inset 0 0 6px #1c0c04,
+        0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 2px solid #4a2511;
+      animation: unrollPaper 0.45s ease;
+    }
+
+    @keyframes unrollPaper {
+      from { transform: scale(0.8) translateY(30px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .burnt-paper h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 2.3rem;
+      color: #5c2a12;
+      margin-bottom: 18px;
+      border-bottom: 1px dashed rgba(92, 42, 18, 0.35);
+      padding-bottom: 8px;
+    }
+
+    .burnt-paper p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.65;
+      color: #3d2111;
+      margin-bottom: 16px;
+    }
+
+    .vintage-signature {
+      margin-top: 25px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #6b2c15;
+      line-height: 1.4;
+    }
+
+    .close-paper-btn {
+      display: block;
+      margin: 28px auto 0;
+      background: #6b3a1e;
+      color: #f7ead1;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      transition: background 0.2s;
+    }
+
+    .close-paper-btn:hover {
+      background: #4e2712;
+    }
+
+    /* Popup Modal for Open When buttons */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(92, 55, 76, 0.45);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 450px;
+      width: 100%;
+      padding: 35px 30px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h3 {
+      font-family: 'Playfair Display', serif;
+      color: #d65a82;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-content p {
+      color: #6b4759;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .close-btn {
+      background: #f4668f;
+      color: white;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Extra Mobile Polish */
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 18px; }
+      header h1 { font-size: 2.3rem; }
+      nav {
+        max-width: 94%;
+        padding: 8px 10px;
+        gap: 6px;
+        margin: 18px auto 30px;
+      }
+      nav button {
+        font-size: 0.88rem;
+        padding: 9px 14px;
+      }
+      .page-view h2 { font-size: 1.85rem; }
+      .memory-img-wrap { height: 240px; }
+      .envelope { transform: scale(0.9); }
+      .burnt-paper { padding: 28px 22px; }
+      .burnt-paper h3 { font-size: 1.85rem; }
+      .burnt-paper p { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="subtitle">Happy Birthday</p>
+    <h1>My Favourite Human 💗</h1>
+    <p class="tagline">Today is all about you, Sehareeee!</p>
+  </header>
+
+  <nav>
+    <button type="button" id="btn-surprises" onclick="showPage('surprises')">Surprises</button>
+    <button type="button" id="btn-memories" onclick="showPage('memories')">Memories</button>
+    <button type="button" id="btn-letter" onclick="showPage('letter')">Your Letter</button>
+  </nav>
+
+  <div class="container">
+    <!-- Surprises View -->
+    <section id="view-surprises" class="page-view">
+      <h2>Open When... 💌</h2>
+      <p class="section-desc">Little envelopes for different moments. Click any to read!</p>
+      <div class="envelope-grid">
+        <button class="open-btn" onclick="openNote('When you’re sad 💗', 'Take a deep breath, meri jaan. Remember that bad moments don’t last forever, and I’m always just one text or call away to listen and make you smile again.')">When you're sad 💗</button>
+        <button class="open-btn" onclick="openNote('When you miss me 🥺', 'Just close your eyes and smile, because chances are I’m probably thinking about you right at this very moment too!')">When you miss me 🥺</button>
+        <button class="open-btn" onclick="openNote('When you’re angry 😤', 'Okay, okay, I know I probably did something silly—or the world did! Drink some water, take 5 deep breaths, and let’s fix it together.')">When you're angry 😤</button>
+        <button class="open-btn" onclick="openNote('When you need love 💖', 'You are genuinely the kindest, brightest, and most special person in my life. Never forget how deeply appreciated and loved you are.')">When you need love 💖</button>
+        <button class="open-btn" onclick="openNote('When you’re happy 🎀', 'Hold onto this feeling! Seeing you happy is literally my favourite thing in the whole world. Keep shining, Sehareeee!')">When you're happy 🎀</button>
+      </div>
+    </section>
+
+    <!-- Memories View -->
+    <section id="view-memories" class="page-view">
+      <h2>Our Little Memories 📸</h2>
+      <p class="section-desc">Some moments that deserve a special place forever.</p>
+      <div class="memories-grid">
+        <div class="memory-card">
+          <div class="memory-img-wrap">
+            <img src="images/memory1.webp" alt="Our lift memory">
+          </div>
+          <h3>Our Lift Memory</h3>
+          <p>A simple moment that somehow became one of my favourites.</p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-img-wrap">
+            <img src="images/memory2.webp" alt="Our garden memory">
+          </div>
+          <h3>Our Garden Memory</h3>
+          <p>Peace, laughter, and the best company ever.</p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-img-wrap">
+            <img src="images/memory3.webp" alt="Memory 3">
+          </div>
+          <h3>Special Moment</h3>
+          <p>Every second spent with you is a memory I want to keep forever.</p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-img-wrap">
+            <img src="images/memory4.webp" alt="Memory 4">
+          </div>
+          <h3>Always My Favourite</h3>
+          <p>Here’s to many more smiles and memories together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Letter View -->
+    <section id="view-letter" class="page-view">
+      <h2>Your Letter ✨</h2>
+      <p class="section-desc">A little sealed note straight from the heart.</p>
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope" onclick="openPrankFirst()">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="wax-seal">💗</div>
+        </div>
+        <p class="click-hint">Tap the envelope to open 💌</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRANK MODAL: Cute Monkey with Makeup -->
+  <div class="prank-overlay" id="prankModal">
+    <div class="prank-card">
+      <div class="monkey-svg-wrap">
+        <svg viewBox="0 0 220 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="95" r="28" fill="#8d5524"/>
+          <circle cx="42" cy="95" r="16" fill="#f1c27d"/>
+          <circle cx="178" cy="95" r="28" fill="#8d5524"/>
+          <circle cx="178" cy="95" r="16" fill="#f1c27d"/>
+          <ellipse cx="110" cy="105" rx="68" ry="62" fill="#8d5524"/>
+          <ellipse cx="86" cy="92" rx="28" ry="26" fill="#f1c27d"/>
+          <ellipse cx="134" cy="92" rx="28" ry="26" fill="#f1c27d"/>
+          <ellipse cx="110" cy="128" rx="46" ry="32" fill="#f1c27d"/>
+          <path d="M100 45 Q110 22 120 45" stroke="#8d5524" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M135 50 C115 28, 110 68, 135 55 Z" fill="#ff4d88"/>
+          <path d="M145 50 C165 28, 170 68, 145 55 Z" fill="#ff4d88"/>
+          <circle cx="140" cy="52" r="7" fill="#ff85a2"/>
+          <ellipse cx="85" cy="84" rx="16" ry="8" fill="#ff8fab" opacity="0.7"/>
+          <ellipse cx="135" cy="84" rx="16" ry="8" fill="#ff8fab" opacity="0.7"/>
+          <circle cx="85" cy="90" r="9" fill="#2b1b12"/>
+          <circle cx="88" cy="87" r="3" fill="#ffffff"/>
+          <circle cx="135" cy="90" r="9" fill="#2b1b12"/>
+          <circle cx="138" cy="87" r="3" fill="#ffffff"/>
+          <path d="M76 85 L68 78 M80 82 L75 74 M144 85 L152 78 M140 82 L145 74" stroke="#2b1b12" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="68" cy="118" rx="14" ry="8" fill="#ff5c8a" opacity="0.55"/>
+          <ellipse cx="152" cy="118" rx="14" ry="8" fill="#ff5c8a" opacity="0.55"/>
+          <ellipse cx="104" cy="114" rx="3" ry="2" fill="#5c3317"/>
+          <ellipse cx="116" cy="114" rx="3" ry="2" fill="#5c3317"/>
+          <path d="M88 133 Q110 156 132 133 Q110 144 88 133 Z" fill="#e63963"/>
+          <path d="M88 133 Q110 144 132 133" stroke="#b51742" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="prank-text">Koiii letter nhi uluuu!! 🤪</div>
+      <div class="prank-actions">
+        <button class="hide-prank-btn" onclick="hidePrankShowLetter()">Hide this</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vintage Coffee-Stained Burnt Paper Letter Modal -->
+  <div class="vintage-overlay" id="vintageModal" onclick="closeVintageLetter(event)">
+    <div class="burnt-paper">
+      <h3>To my favourite human, my Sehareeeee! 🥹❤️</h3>
+      <p>
+        Pata hai mujhy kabhi kabhi samajh nhi aata keh mein kahan sy shuru kronn or kaisyyy apko batao keh ap meri life mein kitni special hooo There are so many things I wanna say but words hamesha kam par jaaty hain Kabhi kabhi insaan kisi ko itna apna maan leta hai keh usko explain karna mushkil ho jata hai keh woh insaan usky liye kya meaning rakhta haiii Ap bhi meri life ka wohi hissa hooooo🥹❤️
+      </p>
+      <p>
+        Mujhy apki woh choti choti baatein bohattt achi lagti hain jo shayad ap khud bhi notice nahi karti lykin mein krta honn 😭💗I don’t want everything between us to be perfect all the time. Kabhi disagreements hon gy, kabhi hum aik doosry ko samajh nahi paayen gy, kabhi choti choti baaton par narazgi bhi ho gi. But I hope hum hamesha aik doosry ko samajhny ki koshish kartay rahain or postive rahynn gyyy kabhii yeh relation aisyy nhi baynn gy keh ek dusryy par boohj hoi Kyunkay mere liye is bond ki khoobsurati perfection mein nahi balkay usmein hoti hai keh do log ek doosry ki imperfections ke bawajood ek doosry ko kitna samajhty hainnn🫶🏻
+      </p>
+      <p>
+        Apko pata hai mein kya chahta hoon? Keh ap hamesha apny aap sy khush raho apny dreams poory karo, life mein bohat aagy jao apny ap ko own kro or kabhi apni worth par doubt na karo. Ap bohat kuch deserve karti ho meri jaan. Never let a bad day make you question your worth. Apki apni aik alag hi khoobsurati hai jo sirf apki haiii. ❤️
+      </p>
+      <p>
+        Or hnnn, aik baat orrr! Ap chahe jitni bhi serious ban jao, jitny bhi nakhry kar lo, jitna bhi mujhy tang kar lo, mere liye ap wohi meri cutieeee si pagli rahogi. 😭😂 Kabhi meri bestie, kabhi meri buddy, kabhi meri begum or kabhi woh choti si bachiii jiski baatein sun kar khud bhi hansii aa jati haiii. Meri taraf sy apko tang karny ka contract lifetime ka haaa okieeee mottiiiiii🤌🏻😭
+      </p>
+      <p>
+        I don’t know what the future holds, but I genuinely pray that life brings you nothing but beautiful things. Allah apko hamesha apni hifazat mein rakhay, apky dil ko sukoon dy, apki har jaiz dua qabool karay or apko kabhi kisi aisi cheez ka gham na de jisay ap bardasht na kar sako. Ameen. 🥹🧿
+      </p>
+      <p>
+        And lastly, thank you for being YOU. Thank you for all those little moments, random conversations, silly jokes, cute si laraiyan, endless nakhry and memories. Shayad apko in sab cheezon ki itni importance na lagti ho but trust me, these little things mean a lot to me.
+      </p>
+      <p>
+        <strong>Bas meri aik hi wish hai keh humari yeh bonding, yeh pagalpan, yeh hasi mazaaq or yeh choti choti memories hamesha humary saath rahain.</strong> Kabhi hum purani baatein yaad kar ky hansain or kahein keh yaaar hum bhi kitny pagal thy. 😭❤️
+      </p>
+      <p>
+        Stay happy meri jaan, stay blessed and never stop being the adorable little pagal that you areeeee.
+      </p>
+      <p>
+        <strong>You are not just a part of my memories, you are one of the reasons some of them are so beautiful.</strong> 🥹❤️
+      </p>
+      <div class="vintage-signature">
+        With lots and lots of love,<br>
+        Your yaaann 🤍
+      </div>
+      <button class="close-paper-btn" onclick="forceCloseVintage()">Fold Letter 💌</button>
+    </div>
+  </div>
+
+  <!-- Modal for Open When Buttons -->
+  <div class="modal-overlay" id="noteModal" onclick="closeNote(event)">
+    <div class="modal-content">
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalText">Message goes here...</p>
+      <button class="close-btn" onclick="document.getElementById('noteModal').style.display='none'">Close 💗</button>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageName) {
+      document.querySelectorAll('.page-view').forEach(view => view.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+
+      const targetView = document.getElementById('view-' + pageName);
+      const targetBtn = document.getElementById('btn-' + pageName);
+      if (targetView) targetView.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+    }
+
+    function openNote(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalText').innerText = text;
+      document.getElementById('noteModal').style.display = 'flex';
+    }
+
+    function closeNote(e) {
+      if (e.target.id === 'noteModal') {
+        document.getElementById('noteModal').style.display = 'none';
+      }
+    }
+
+    function openPrankFirst() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        document.getElementById('prankModal').style.display = 'flex';
+      }, 450);
+    }
+
+    function hidePrankShowLetter() {
+      document.getElementById('prankModal').style.display = 'none';
+      document.getElementById('vintageModal').style.display = 'flex';
+    }
+
+    function closeVintageLetter(e) {
+      if (e.target.id === 'vintageModal') {
+        forceCloseVintage();
+      }
+    }
+
+    function forceCloseVintage() {
+      document.getElementById('vintageModal').style.display = 'none';
+      document.getElementById('envelope').classList.remove('open');
+    }
+  </script>
+
+</body>
+</html>
